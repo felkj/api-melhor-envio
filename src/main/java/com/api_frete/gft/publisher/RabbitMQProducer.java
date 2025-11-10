@@ -14,7 +14,7 @@ import org.springframework.stereotype.Service;
 
 @Service
 @RequiredArgsConstructor
-public class RabbitMQProcuder {
+public class RabbitMQProducer {
 
     @Value("${rabbitmq.exchange.name}")
     private String exchange;
@@ -24,7 +24,7 @@ public class RabbitMQProcuder {
 
     private final ObjectMapper objectMapper;
 
-    private static final Logger LOGGER = LoggerFactory.getLogger(RabbitMQProcuder.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(RabbitMQProducer.class);
 
     private final RabbitTemplate rabbitTemplate;
 

@@ -1,13 +1,10 @@
 package com.api_frete.gft.controller;
 
 import com.api_frete.gft.domain.dto.model.FreteDTO;
-import com.api_frete.gft.domain.dto.request.CepRequestDTO;
-import com.api_frete.gft.domain.dto.response.CepResponseDTO;
 import com.api_frete.gft.domain.dto.response.EnvioResponseDTO;
 import com.api_frete.gft.domain.model.Envio;
-import com.api_frete.gft.domain.services.CepService;
 import com.api_frete.gft.domain.services.EnvioService;
-import com.api_frete.gft.publisher.RabbitMQProcuder;
+import com.api_frete.gft.publisher.RabbitMQProducer;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
@@ -28,7 +25,7 @@ public class EnvioController {
 
     private final EnvioService envioService;
 
-    private final RabbitMQProcuder producer;
+    private final RabbitMQProducer producer;
 
 
     @PreAuthorize(value = "hasRole('ADMIN')")
