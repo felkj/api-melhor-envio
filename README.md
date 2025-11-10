@@ -181,7 +181,7 @@ http://localhost:8080/swagger-ui/index.html
 ![imagem do swagger no registro de usuário](imagens/register.png)
 
 ### 4 - Refaça as mudanças na linha
-`infra.security/SecurityConfig.java`
+`config/SecurityConfig.java`
 ```json
 .requestMatchers(HttpMethod.POST, "/auth/login").permitAll()
 ```
