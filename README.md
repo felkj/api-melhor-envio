@@ -1,93 +1,407 @@
-# Envios Api
+# 🚛 **API de Envios e Calculo de Fretes — Spring Boot 3.5 + JPA + JWT**
 
+Uma API RESTful desenvolvida em **Spring Boot** com **JPA/Hibernate**, implementando o CRUD completo de **Envios** e **Fretes**, além do **consumo de apis externas para o desenvolvimento**.  
+O projeto também conta com autenticação via **JWT** e documentação interativa via **Swagger UI**.
 
+---
 
-## Getting started
-
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+## 📁 Estrutura do Projeto
 
 ```
-cd existing_repo
-git remote add origin https://git.gft.com/fpdv/envios-api.git
-git branch -M main
-git push -uf origin main
+gft/
+ ├── src/
+ │   ├── main/
+ │   │   ├── java/com/api_frete/gft/
+ │   │   │   ├── config/
+ │   │   │   ├── controller/
+ │   │   │   ├── domain/
+ │   │   │   │   ├── dto/
+ │   │   │   │   │   ├── model/
+ │   │   │   │   │   ├── request/
+ │   │   │   │   │   ├── response/
+ │   │   │   │   ├── model/
+ │   │   │   │   ├── repository/
+ │   │   │   │   ├── services/
+ │   │   │   │   │   ├──client/
+ │   │   │   ├── exceptions/
+ │   │   │   └── GftApplication.java
+ │   │   └── resources/
+ │   │       └── application.properties
+ └── pom.xml
 ```
 
-## Integrate with your tools
+---
 
-- [ ] [Set up project integrations](https://git.gft.com/fpdv/envios-api/-/settings/integrations)
+## ⚙️ **Tecnologias Utilizadas**
 
-## Collaborate with your team
+- **Java 21**
+- **Jackson-databind(Manipulação de JSON)**
+- **H2 Database para testes**
+- **Spring Boot 3.5.0**
+- **Spring Data JPA**
+- **Spring Security + JWT**
+- **Lombok**
+- **Open Feign**
+- **Swagger (springdoc-openapi 2.6)**
+- **MySQL**
+- **Maven**
+- **Jacoco(Cobertura de testes)**
+- **RabbitMQ**
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+---
 
-## Test and Deploy
+# 🚀 **Como rodar o projeto localmente**
 
-Use the built-in continuous integration in GitLab.
+## 1️⃣ Clonar o repositório
+```bash
+git clone https://git.gft.com/fpdv/envios-api.git
+cd gft
+```
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+---
 
-***
+## 2️⃣ Configurar o banco de dados
 
-# Editing this README
+Edite o arquivo `src/main/resources/application.properties`:
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+```properties
+#DB connection
+spring.application.name=api-envios
+spring.datasource.url=${DB_URL}
+spring.datasource.username=${DB_USER}
+spring.datasource.password=${DB_PASSWORD}
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
 
-## Suggestions for a good README
+#Chaves e URLs
+auth.secret.key=${jwt_security_key}
+melhor.envio.api.key=${melhor_envio_key}
+melhor.envio.link= ${melhor_envio_url}
+via.cep.link= ${viacep_url}
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+#RabbitMQ Service
+spring.rabbitmq.host=localhost
+spring.rabbitmq.port=5672
+spring.rabbitmq.username=guest
+spring.rabbitmq.password=guest
 
-## Name
-Choose a self-explaining name for your project.
+rabbitmq.queue.name=fila_calculo_frete
+rabbitmq.exchange.name=envios_exchange
+rabbitmq.routing.key=envios_routing_key
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+#JPA
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+```
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+📝 O banco de dados `api-envios` será criado automaticamente na primeira execução.
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+---
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+## 🧭 3️⃣ Tutorial — configurando variáveis de ambiente pelo IntelliJ IDEA
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+💡 Você pode substituir esta seção por prints e setas explicando o processo de configuração.  
+Aqui vai o **template para inserir suas imagens**:
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+### Passo 1 — Abrir as configurações de variáveis
+![Abrir configurações de ambiente no IntelliJ](imagens/passo1.png)
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+![Abrir configurações de ambiente no IntelliJ](imagens/passo2.png)
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+### Passo 2 — Adicionar variáveis `DB_PASSWORD` e `JWTKey`
+![Adicionar variáveis de ambiente](imagens/passo3.png)
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+### Passo 3 — Confirmar e executar o projeto
+![Executar o projeto com variáveis configuradas](imagens/passo4.png)
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+## 🧭 3️⃣.1️⃣ Tutorial — criando sua chave de segurança na API do melhor envio.
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+### Passo 1 — Acesse o site abaixo
+```link
+https://melhorenvio.com.br/cadastre-se
+```
+![Melhor envio Cadastre-se](imagens/cadastro-melhor-envio.png)
 
-## License
-For open source projects, say how it is licensed.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+### Passo 2 — Gerar chave de segurança para acesso a API
+Para criar a chave de segurança você deve seguir o passo a passo nas imagens.
+A chave tem a duração de uso de 1 ano:
+
+![Gerar chave melhor envio](imagens/dashboard-melhor-envio.png)
+
+### Após isso clique em gerar novo token:
+![Botão gerar novo token](imagens/gerar-novo-token.png)
+
+### Selecione shipping-calculate:
+![Selecione shipping calculate](imagens/shipping-calculate.png)
+
+### Copie o Token e guarde em um lugar bem seguro:
+![Copiar token](imagens/token.png)
+
+### Passo 3 — Guarde o token nas variaveis de ambiente como ensinado no topico 3.
+Após a geração do token recomendo guardar o token em um lugar seguro, além de, para fins de funcionamento do código
+guarde ele em uma variavel de ambiente e instancie essa váriavel dentro do applications.properties.
+```properties
+melhor.envio.api.key=${melhor_envio_key}
+```
+
+---
+
+### 4️⃣ Rodar o projeto
+
+#### Via terminal:
+```bash
+./mvnw spring-boot:run
+```
+
+#### Ou via IntelliJ / Eclipse:
+Execute a classe principal:
+```java
+CrudJwtApplication.java
+```
+
+---
+
+## 🔑 **Autenticação JWT**
+
+### Primeiro cadastro manual:
+`infra.security/SecurityConfig.java`
+
+### 1 - Você encontrará uma linha assim
+```json
+.requestMatchers(HttpMethod.POST, "/auth/login").permitAll()
+```
+### 2 - altere a linha conforme abaixo
+```json
+.requestMatchers(HttpMethod.POST, "/auth/**").permitAll()
+```
+### 3 - Após a mudança rode o codigo e registre o primeiro usuário no banco de dados.
+```
+http://localhost:8080/swagger-ui/index.html
+```
+![imagem do swagger no registro de usuário](imagens/register.png)
+
+### 4 - Refaça as mudanças na linha
+`infra.security/SecurityConfig.java`
+```json
+.requestMatchers(HttpMethod.POST, "/auth/login").permitAll()
+```
+### Criar usuário:
+`POST /auth/register`
+```json
+{
+  "login": "username",
+  "password": "123456",
+  "role": [
+    "ADMIN",
+    "USER"
+  ]
+}
+```
+
+### Fazer login:
+`POST /auth/login`
+```json
+{
+  "login": "username",
+  "password": "123456"
+}
+```
+
+➡️ Retorna um token JWT a ser enviado nos headers das próximas requisições:
+
+```
+Authorization: Bearer SEU_TOKEN_AQUI
+```
+
+---
+
+## 🧩 **Endpoints Principais**
+
+### 🔹 Envio
+
+| Método | Endpoint                                      | Descrição                                |
+|--------|-----------------------------------------------|------------------------------------------|
+| GET | `/envios`                                     | Lista todaos os envios cadastrados       |
+| GET | `/envios/{id}`                                | Busca envios por id                      |
+| POST | `/envios`                                     | Cadastra um novo envio                   |
+| DELETE | `/envios/{id}`                                | Remove um envio cadastrado               |
+| GET | `/palavras/por-etiqueta/{id}`                 | Lista palavras associadas a uma etiqueta |
+| PUT | `/palavras/{palavraId}/etiqueta/{etiquetaId}` | Adiciona uma etiqueta à palavra          |
+
+### 🔹 Calculo de Frete
+
+| Método | Endpoint         | Descrição                                               |
+|--------|------------------|---------------------------------------------------------|
+| POST   | `/calculo-frete` | Calcula frete baseado no Cep de Origem e Cep de Destino |
+
+
+### 🔹 Autenticação
+| Método | Endpoint         | Descrição                                 |
+|--------|------------------|-------------------------------------------|
+| POST   | `/auth/register` | Registra novos usuários no banco de dados |
+| POST   | `/auth/login`    | Autentica usuário com login e senha       |
+
+---
+
+### 🔹 Diversos
+
+| Método  | Endpoint       | Descrição                                       |
+|---------|----------------|-------------------------------------------------|
+| OPTIONS | `/envios`      | Retorna metodos suportados dentro de envios     |
+| HEAD    | `/envios/{id}` | Retorna 200 caso o ID de envio fornecido exista |
+
+---
+# ⚠️ Tratamento Global de Exceções
+
+Este documento descreve o comportamento do **mecanismo global de tratamento de erros** implementado via `@RestControllerAdvice` na API.  
+Todas as exceções são capturadas e transformadas em respostas JSON padronizadas do tipo `ErrorResponse`.
+
+---
+
+## 🧩 Estrutura Padrão da Resposta de Erro
+
+Cada erro segue o mesmo formato JSON, garantindo consistência no frontend e nas integrações:
+
+```json
+{
+  "timestamp": "2025-11-08T18:34:21.112",
+  "status": 404,
+  "error": "Recurso não encontrado",
+  "message": "Não existe envio com este ID.",
+  "path": "/api/envios/123"
+}
+```
+# ⚠️ Tabela de Exceções Tratadas
+
+| Exceção                          | Código HTTP           | Mensagem / Título                                     | Quando ocorre                                                                                      |
+|----------------------------------|-----------------------|-------------------------------------------------------|----------------------------------------------------------------------------------------------------|
+| **`ResourceNotFoundException`**  | `404 Not Found`       | **Recurso não encontrado**                            | Quando o ID informado não corresponde a nenhum registro existente no banco de dados.               |
+| **`InvalidMetricsExceptions`**   | `406 Not Acceptable`  | **Formato inválido**                                  | Quando algum campo preenchido pelo usuário está incorreto, ausente ou fora do limite esperado.     |
+| **`NullPointerException`**       | `400 Bad Request`     | **Objeto não pode ser nulo**                          | Quando o corpo da requisição (JSON) vem com valores nulos que deveriam estar preenchidos.          |
+| **`ResourceAlreadyExistHandle`** | `409 Conflict`        | **Recurso já existe na base de dados**                | Quando se tenta cadastrar um registro que já está presente no banco (duplicidade).                 |
+| **`UnauthorizedException`**      | `401 Unauthorized`    | **Acesso não autorizado (token ausente ou inválido)** | Quando o usuário não fornece o token JWT, o token está expirado ou é inválido.                     |
+| **`AccessDeniedException`**      | `403 Forbidden`       | **Acesso negado (sem permissão)**                     | Quando o usuário está autenticado mas não possui cargo/perfil com permissão para acessar o recurso. |
+## 📘 **Exemplo de Entidades**
+
+### `Envio.java`
+```java
+@Entity
+public class Envio {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private String id;
+    private String nomeRemetente;
+    private String cepOrigem;
+    private String cepDestino;
+
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "frete_id")
+    private Frete frete;
+
+    public void setFrete(String id, double valorPac, int prazoPac, double valorSedex, int prazoSedex) {
+    }
+}
+```
+
+### `User.java`
+```java
+@Entity
+public class User implements UserDetails {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private String id;
+
+    private String login;
+
+    private String password;
+
+    @ElementCollection(fetch= FetchType.EAGER)
+    @Enumerated(EnumType.STRING)
+    private List<Roles> role;
+
+
+    @Override
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        return role.stream().map(role ->new SimpleGrantedAuthority("ROLE_"+role.name()))
+                .toList();
+    }
+    @Override
+    public String getPassword() {
+        return password;
+    }
+
+    @Override
+    public String getUsername() {
+        return login;
+    }
+    
+}
+```
+## RabbitMQ 
+
+Para acessar a dashboard do site do serviço de mensageria do RabbitMQ basta seguir o passo a passo:
+
+### 1 - Digite na linha de comando de seu terminal
+```bash
+docker compose up -d
+```
+### 2 - Acesse a URL abaixo
+```link
+http://localhost:15672
+```
+Após isso será automaticamente redirecionado para o login do RabbitMQ.
+
+### 3 - Credenciais padrão de entrada.
+Como é um projeto de demonstração não há configuração ou qualquer alteração nos acessos do RabbitMQ portanto
+basta acessar com as credenciais padrão do AMQP.
+```
+Usuário: guest
+Senha: guest
+```
+### 4 - Teste o RabbitMQ.
+Após a configuração correta do serviço teste ele fazendo o cadastro de um envio no endpoint "/envios".
+
+![Imagem de usuário cadastrado no swagger.](imagens/testeRabbitMQ1.png)
+
+Caso retornar 201 o envio foi cadastrado com sucesso e você pode verificar a mensagem enviada tanto no console do spring quanto no RabbitMQ broker.
+
+![Dashboard do RabbitMQ na aba de Queues mensagem enviada.](imagens/2.png)
+
+---
+
+## 📚 **Swagger UI**
+
+Após rodar o projeto:
+```
+http://localhost:8080/swagger-ui/index.html
+```
+
+---
+
+## 🧰 **Como contribuir**
+
+1. Faça um **fork** do projeto
+2. Crie uma nova branch:
+   ```bash
+   git checkout -b feature/minha-feature
+   ```
+3. Faça suas alterações e commit:
+   ```bash
+   git commit -m "feat: minha nova feature"
+   ```
+4. Envie:
+   ```bash
+   git push origin feature/minha-feature
+   ```
+5. Abra um **Pull Request** 🚀
+
+---
+
+## 👨‍💻 *Desenvolvedores*
+
+**Felipe Pereira da Silva(FPDV)**
+
+---
+
