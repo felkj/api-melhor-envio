@@ -367,7 +367,7 @@ Após a configuração correta do serviço teste ele fazendo o cadastro de um en
 
 Caso retornar 201 o envio foi cadastrado com sucesso e você pode verificar a mensagem enviada tanto no console do spring quanto no RabbitMQ broker.
 
-![Dashboard do RabbitMQ na aba de Queues mensagem enviada.](imagens/2.png)
+![Dashboard do RabbitMQ na aba de Queues mensagem enviada.](imagens/testeRabbitMQ2.png)
 
 ---
 
