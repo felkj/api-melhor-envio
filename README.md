@@ -54,7 +54,7 @@ gft/
 
 ## 1️⃣ Clonar o repositório
 ```bash
-git clone https://git.gft.com/fpdv/envios-api.git
+git clone https://github.com/felkj/api-melhor-envio
 cd gft
 ```
 
